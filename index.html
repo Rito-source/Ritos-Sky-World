@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0ff">
+  <meta name="description" content="Rito 的 Mimoon 实习作品集。逛逛掌心小镇，查看活动 H5 和虚拟装扮。">
+  <title>Rito’s Sky World</title>
+  <link rel="stylesheet" href="style.css?v=1218-sky">
+  <script src="works.js?v=1218-sky" defer></script>
+  <script src="town.js?v=1218-sky" defer></script>
+  <script src="rooms.js?v=1218-sky" defer></script>
+  <script src="hall.js?v=1218-sky" defer></script>
+  <script src="app.js?v=1218-sky" defer></script>
+  <script src="world.js?v=1218-sky" defer></script>
+</head>
+<body>
+  <a class="skip" data-en="Go to town" href="#districts">跳至作品</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top"><span>♥</span> Rito<i>’</i>s <b>Sky World</b></a>
+    <nav>
+      <button id="guide" data-en="Index">图鉴</button>
+      <button id="night" aria-label="昼夜切换" aria-pressed="false">☾</button>
+      <button id="music" aria-label="音乐与音效" aria-pressed="false">♫</button>
+      <button id="language" data-en="中文">EN</button>
+      <button class="album-link" type="button" data-album>♡ <span data-en="Saved">收藏夹</span> <span class="album-count" hidden></span></button>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <section class="districts" id="districts" aria-label="掌心小镇">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="stage">
+      <canvas id="scene" aria-label="三维掌心小镇，拖动旋转，点建筑进入"></canvas>
+      <div id="buildings"></div>
+      <button id="cottage" data-en="Rito’s home">Rito 的家</button>
+      </div>
+      <div class="dock" role="group" aria-label="小镇视角">
+        <button id="west" aria-label="向左转">◀</button>
+        <button id="spin" aria-label="360° 自动旋转" aria-pressed="false"><canvas width="30" height="18" aria-hidden="true"></canvas></button>
+        <button id="east" aria-label="向右转">▶</button>
+        <button id="minus" aria-label="缩小">−</button>
+        <button id="plus" aria-label="放大">＋</button>
+        <button id="home" aria-label="恢复全景"><canvas width="16" height="16" aria-hidden="true"></canvas></button>
+      </div>
+    </section>
+    <section class="collection" id="collection" aria-labelledby="collection-title" hidden tabindex="-1">
+      <div class="section-head">
+        <div><p class="kicker" id="collection-label"></p><h2 id="collection-title"></h2></div>
+        <a href="#districts" class="back-map" data-en="↖ Map">↖ 返回地图</a>
+      </div>
+      <div id="hall" hidden>
+        <canvas id="room-scene"></canvas>
+        <div id="feature" hidden>
+          <div class="feature-row">
+            <button id="prev-film" aria-label="上一件">◀</button>
+            <div class="feature-name" aria-live="polite"><span id="film-number"></span><h3 id="film-title"></h3></div>
+            <button id="next-film" aria-label="下一件">▶</button>
+            <button id="film-detail" data-en="Details">作品详情</button>
+            <a id="film-link" class="start" target="_blank" rel="noopener noreferrer" data-en="Open H5 ↗">进入 H5 ↗</a>
+          </div>
+          <p id="film-copy"></p>
+        </div>
+      </div>
+      <div id="collection-description" class="collection-description"></div>
+      <section id="notebook" hidden></section>
+      <div id="filters" class="filters" aria-label="作品分组"></div>
+      <div id="works-grid" class="works-grid"></div>
+      <button type="button" class="load-more" id="load-more" hidden>加载更多作品 ↓</button>
+    </section>
+
+  </main>
+  <dialog class="work-dialog" aria-labelledby="detail-title" id="work-dialog">
+    <div class="detail-top"><p class="kicker" id="detail-category"></p><button class="icon-button" id="close-detail" type="button" aria-label="关闭预览">×</button></div>
+    <h2 id="detail-title"></h2>
+    <div class="detail-media" id="detail-media"></div>
+    <p id="detail-description"></p>
+    <div class="detail-actions">
+      <button class="secondary" id="try" type="button" hidden></button>
+      <button class="secondary" id="favorite-button" type="button" aria-pressed="false"></button>
+      <a class="start" id="original-link" data-en="Open campaign ↗" target="_blank" rel="noopener noreferrer" hidden>查看原网页 ↗</a>
+    </div>
+  </dialog>
+  <noscript><p class="wrap">打开 JavaScript 后即可查看作品和动效预览。</p></noscript>
+</body>
+</html>
