@@ -8,6 +8,6 @@
 
 字体使用 [Fusion Pixel Font](assets/pixel-license.txt)。
 
-小镇默认显示上海市区天气，点击天气牌可切换为随机模式。当前天气数据来自 [Open-Meteo](https://open-meteo.com/)，按天气代码绘制像素效果。网站不请求用户的位置。
+天气牌仅显示天气和温度，每 15 分钟更新一次。当前天气数据来自 [Open-Meteo](https://open-meteo.com/)，按天气代码绘制像素效果。网站不请求用户的位置。
 
 白天和夜晚使用两首原创配乐。音乐、语言和昼夜偏好保存在当前浏览器中。

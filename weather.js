@@ -6,11 +6,8 @@ const skyWeather=(()=>{
     fog:tr('雾','Fog'),drizzle:tr('毛毛雨','Drizzle'),rain:tr('雨','Rain'),
     snow:tr('雪','Snow'),storm:tr('雷雨','Thunderstorm')
   });
-  const choices=['clear','cloud','rain','snow','fog','storm'];
   const interval=15*60*1000, cacheKey='sky-shanghai-v1';
   let now=null, lastCheck=0, pending=false;
-  let simulated=choices[Math.floor(Math.random()*choices.length)];
-  let mode=readPreference('random-weather')?'random':'live';
   let kind='clear';
   function classify(code){
     if(code===0 || code===1)return 'clear';
@@ -32,17 +29,13 @@ const skyWeather=(()=>{
     if(valid(cached)) now=cached;
   }catch{}
   function show(){
-    const live=mode==='live' && valid(now);
-    const cached=live && Date.now()-Date.parse(now.time+':00+08:00')>2*interval;
-    kind=live?classify(now.weather_code):simulated;
-    const prefix=live?(cached?tr('上海 · 缓存','Shanghai · cached'):tr('上海','Shanghai')):tr('随机','Random');
-    badge.textContent=prefix+' · '+names()[kind]+(live?' '+Math.round(now.temperature_2m)+'°C':'');
-    const action=mode==='live'?tr('切换随机天气','Switch to random weather'):tr('恢复上海天气','Use Shanghai weather');
-    badge.title=(live?now.time.slice(-5)+' · ':mode==='live'?tr('天气暂不可用 · ','Weather unavailable · '):'')+action;
-    badge.setAttribute('aria-label',badge.textContent+' · '+badge.title);
+    const available=valid(now);
+    badge.closest('.weather-panel').hidden=!available;
+    kind=available?classify(now.weather_code):'clear';
+    badge.textContent=available?names()[kind]+' '+Math.round(now.temperature_2m)+'°C':'';
   }
   async function refresh(force=false){
-    if(document.hidden || mode!=='live'|| pending || (!force && Date.now()-lastCheck<interval))return;
+    if(document.hidden || pending || (!force && Date.now()-lastCheck<interval))return;
     pending=true;
     lastCheck=Date.now();
     const controller=new AbortController();
@@ -57,18 +50,6 @@ const skyWeather=(()=>{
       }
     }catch{}finally{clearTimeout(timeout);pending=false;show();}
   }
-  function shuffle(){
-    const variants=choices.filter(x=>x!==kind);
-    simulated=variants[Math.floor(Math.random()*variants.length)];
-    show();
-  }
-  badge.onclick=()=>{
-    mode=mode==='live'?'random':'live';
-    remember('random-weather',mode==='random');
-    if(mode==='random')shuffle();
-    else {show();refresh(true);}
-  };
-  setInterval(()=>{if(!document.hidden && (mode==='random'||!valid(now)))shuffle()},90000);
   setInterval(()=>refresh(),60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();refresh()}});
   window.addEventListener('online',()=>refresh(true));

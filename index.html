@@ -12,7 +12,7 @@
   <script src="rooms.js?v=1218-sky2" defer></script>
   <script src="hall.js?v=1218-sky2" defer></script>
   <script src="app.js?v=1218-sky2" defer></script>
-  <script src="weather.js" defer></script>
+  <script src="weather.js?v=live-only" defer></script>
   <script src="world.js?v=1218-sky2" defer></script>
 </head>
 <body>
@@ -35,8 +35,8 @@
       <div id="buildings"></div>
       <button id="cottage" data-en="Rito’s home">Rito 的家</button>
       </div>
-      <div class="weather-panel">
-        <button id="weather" type="button"></button>
+      <div class="weather-panel" hidden>
+        <span id="weather" role="status"></span>
         <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>
       </div>
       <div class="dock" role="group" aria-label="小镇视角">
