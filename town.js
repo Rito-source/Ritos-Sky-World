@@ -175,14 +175,16 @@ document.addEventListener('click',event=>{
   osc.stop(soundContext.currentTime+.1);
 });
 setSkyTrack(skyNight);
-document.querySelector('#language').onclick=()=>{
-  const lang=english?'zh':'en';
-  try { localStorage.setItem('pocket-language',lang); } catch {}
-  location.reload();
-};
-document.documentElement.lang=tr('zh-CN','en');
-if(english) {
-  document.title='Rito’s Sky World';
-  for(const el of document.querySelectorAll('[aria-label]')) if(words[el.ariaLabel]) el.ariaLabel=words[el.ariaLabel];
-  for(const el of document.querySelectorAll('[data-en]')) el.textContent=el.dataset.en;
+const bilingualText=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent]);
+const bilingualLabels=[...document.querySelectorAll('[aria-label]')].map(el=>[el,el.ariaLabel]);
+function localizePage(){
+  document.documentElement.lang=tr('zh-CN','en');
+  for(const [el,zh] of bilingualText)el.textContent=tr(zh,el.dataset.en);
+  for(const [el,zh] of bilingualLabels) {
+    if(!words[zh])continue;
+    el.ariaLabel=el.id==='spin'&&el.getAttribute('aria-pressed')==='true'
+      ?tr('暂停旋转','Pause orbit'):tr(zh,words[zh]);
+    if(el.closest('.dock'))el.title=el.ariaLabel;
+  }
 }
+localizePage();

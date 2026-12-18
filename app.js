@@ -10,6 +10,8 @@ const districts = [
   { id: 'card', title: '名片框', place: '街角照相馆' },
   { id: 'background', title: '背景', place: '远景画室' },
 ];
+const originalCatalog=JSON.parse(JSON.stringify(catalog));
+const originalDistricts=districts.map(d=>({...d}));
 translateCatalog(catalog);
 if(english) for(const district of districts) {
   district.title=words[district.title];
@@ -86,12 +88,11 @@ function navigate(id) {
   else location.hash = hash;
 }
 
-const emptyAlbum=tr('在作品预览里点一下爱心，就可以把它收进收藏夹。','Tap the heart in a preview to save it here.');
-function showCollection(id, focus) {
+const emptyAlbum=()=>tr('在作品预览里点一下爱心，就可以把它收进收藏夹。','Tap the heart in a preview to save it here.');
+function showCollection(id, focus, keepView=false) {
   const district = districtById.get(id);
   districtId = id;
-  filter = '';
-  limit = pageSize;
+  if(!keepView){filter='';limit=pageSize;}
   collection.hidden = false;
   document.body.classList.add('inside');
   if (district) {
@@ -106,8 +107,7 @@ function showCollection(id, focus) {
   collection.dataset.room=id;
   hall.hidden=!roomThemes[id];
   collection.classList.toggle('venue',!hall.hidden);
-  showing=null;
-  viewX=0;
+  if(!keepView){showing=null;viewX=0;}
   query('#collection-label').textContent = district ? district.place : 'Rito · MIMOON';
   query('#collection-title').textContent = district ? district.title : pageNames[id];
   if(id==='web') {
@@ -117,7 +117,7 @@ function showCollection(id, focus) {
   query('#collection-description').textContent = district && !catalog[id].length
     ? tr('这个街区正在等作品素材。','This collection is coming soon.')
     : id==='guide' ? tr('共 '+allWorks.length+' 件作品',allWorks.length+' works')
-    : id==='album' && !favorites.size ? emptyAlbum : '';
+    : id==='album' && !favorites.size ? emptyAlbum() : '';
   renderWorks();
   if (focus) {
     collection.focus({preventScroll:true});
@@ -340,7 +340,7 @@ dialog.addEventListener('close', () => {
   query('#detail-media').replaceChildren();
   if (activeWork) {
     if (districtId === 'album' && !favorites.size) {
-      query('#collection-description').textContent = emptyAlbum;
+      query('#collection-description').textContent = emptyAlbum();
     }
     const workIndex = [...worksGrid.children].indexOf(document.activeElement);
     renderWorks();
@@ -358,3 +358,29 @@ favorite.addEventListener('click', () => {
 window.addEventListener('hashchange', () => syncHash(true));
 updateStatus();
 syncHash(true);
+
+// Updating the visible labels in place keeps the audio and camera running.
+query('#language').onclick=()=>{
+  const previous=allWorks.find(w=>districtId==='guide'?districtById.get(w.district).title===filter:w.district===districtId&&w.group===filter);
+  english=!english;
+  try{ localStorage.setItem('pocket-language',tr('zh','en')); }catch{}
+  localizePage();
+  const translated=JSON.parse(JSON.stringify(originalCatalog));
+  translateCatalog(translated);
+  let offset=0;
+  districts.forEach((d,i)=>{
+    const src=originalDistricts[i];
+    d.title=tr(src.title,words[src.title]);
+    d.place=tr(src.place,words[src.place]);
+    catalog[d.id]=translated[d.id];
+    for(const work of catalog[d.id])Object.assign(allWorks[offset++],work);
+    const button=buildings.children[i];
+    const count=catalog[d.id].length+tr(' 件','');
+    button.title=d.place;
+    button.ariaLabel=d.place+' · '+d.title+' · '+count;
+    button.querySelector('.sign').replaceChildren(d.title,node('small','',count));
+  });
+  if(previous)filter=districtId==='guide'?districtById.get(previous.district).title:previous.group;
+  if(!collection.hidden)showCollection(districtId,false,true);
+  skyWeather.show();
+};

@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f5f0ff">
   <meta name="description" content="Rito 的 Mimoon 实习作品集。逛逛掌心小镇，查看活动 H5 和虚拟装扮。">
   <title>Rito’s Sky World</title>
-  <link rel="stylesheet" href="style.css?v=1218-sky">
-  <script src="works.js?v=1218-sky" defer></script>
-  <script src="town.js?v=1218-sky" defer></script>
-  <script src="rooms.js?v=1218-sky" defer></script>
-  <script src="hall.js?v=1218-sky" defer></script>
-  <script src="app.js?v=1218-sky" defer></script>
-  <script src="world.js?v=1218-sky" defer></script>
+  <link rel="stylesheet" href="style.css?v=1218-sky2">
+  <script src="works.js?v=1218-sky2" defer></script>
+  <script src="town.js?v=1218-sky2" defer></script>
+  <script src="rooms.js?v=1218-sky2" defer></script>
+  <script src="hall.js?v=1218-sky2" defer></script>
+  <script src="app.js?v=1218-sky2" defer></script>
+  <script src="weather.js" defer></script>
+  <script src="world.js?v=1218-sky2" defer></script>
 </head>
 <body>
   <a class="skip" data-en="Go to town" href="#districts">跳至作品</a>
@@ -33,6 +34,10 @@
       <canvas id="scene" aria-label="三维掌心小镇，拖动旋转，点建筑进入"></canvas>
       <div id="buildings"></div>
       <button id="cottage" data-en="Rito’s home">Rito 的家</button>
+      </div>
+      <div class="weather-panel">
+        <button id="weather" type="button"></button>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>
       </div>
       <div class="dock" role="group" aria-label="小镇视角">
         <button id="west" aria-label="向左转">◀</button>
