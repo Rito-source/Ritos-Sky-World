@@ -1473,6 +1473,46 @@ window.POCKET_WORKS = {
       "titleEn": "Mecha Bear",
       "cover": "assets/collection/welcome-8.webp",
       "video": "assets/collection/183.mp4"
+    },
+    {
+      "title": "天使猫",
+      "titleEn": "Angel Cat",
+      "group": "萌宠伙伴",
+      "format": "VAP",
+      "cover": "assets/collection/ride-poster-223.webp",
+      "motion": "assets/collection/223.webp"
+    },
+    {
+      "title": "小天使恶魔猫",
+      "titleEn": "Angel & Devil Cats",
+      "group": "萌宠伙伴",
+      "format": "VAP",
+      "cover": "assets/collection/ride-poster-225.webp",
+      "motion": "assets/collection/225.webp"
+    },
+    {
+      "title": "恶魔咪",
+      "titleEn": "Devil Kitty",
+      "group": "萌宠伙伴",
+      "format": "VAP",
+      "cover": "assets/collection/ride-poster-227.webp",
+      "motion": "assets/collection/227.webp"
+    },
+    {
+      "title": "小狮子王",
+      "titleEn": "Little Lion King",
+      "group": "萌宠伙伴",
+      "format": "VAP",
+      "cover": "assets/collection/ride-poster-229.webp",
+      "motion": "assets/collection/229.webp"
+    },
+    {
+      "title": "钢铁猫",
+      "titleEn": "Iron Cat",
+      "group": "奇幻冒险",
+      "format": "VAP",
+      "cover": "assets/collection/ride-poster-231.webp",
+      "motion": "assets/collection/231.webp"
     }
   ],
   "bubble": [
@@ -1670,6 +1710,30 @@ window.POCKET_WORKS = {
       "titleEn": "Palace Gates",
       "cover": "assets/collection/welcome-6.webp",
       "video": "assets/collection/51.mp4"
+    },
+    {
+      "title": "星光信封",
+      "titleEn": "Starlight Letter",
+      "group": "派对游戏",
+      "format": "VAP",
+      "cover": "assets/collection/welcome-poster-220.webp",
+      "motion": "assets/collection/220.webp"
+    },
+    {
+      "title": "星月猫头鹰",
+      "titleEn": "Moonlight Owls",
+      "group": "萌宠伙伴",
+      "format": "VAP",
+      "cover": "assets/collection/welcome-poster-221.webp",
+      "motion": "assets/collection/221.webp"
+    },
+    {
+      "title": "海洋之门",
+      "titleEn": "Ocean Gate",
+      "group": "奇幻冒险",
+      "format": "VAP",
+      "cover": "assets/collection/welcome-poster-222.webp",
+      "motion": "assets/collection/222.webp"
     }
   ],
   "card": [
